@@ -1,5 +1,7 @@
 package modelo;
 
+import Servico.RegraMulta;
+
 public class Notebook extends Item  {
 	public Notebook(){
 		super("Notebook",7, 5.00, "", "");
@@ -9,5 +11,10 @@ public class Notebook extends Item  {
 	public int getPrazoEmprestimo() {
 		return 7;
 	}
-	
+
+	@Override
+	public RegraMulta getRegraMulta() {
+		return null;
+	}
+
 }
