@@ -1,4 +1,4 @@
-package itens;
+package modelo;
 
 public abstract class Item {
 	private String tipo;

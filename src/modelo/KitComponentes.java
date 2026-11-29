@@ -1,4 +1,4 @@
-package itens;
+package modelo;
 
 public class KitComponentes extends Item {
     public KitComponentes(){

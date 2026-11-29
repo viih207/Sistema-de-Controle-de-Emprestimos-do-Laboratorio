@@ -1,4 +1,4 @@
-package itens;
+package modelo;
 
 public class Notebook extends Item  {
 	public Notebook(){
