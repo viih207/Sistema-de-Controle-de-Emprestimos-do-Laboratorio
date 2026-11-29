@@ -1,3 +1,4 @@
+
 package servico;
 
 import java.util.ArrayList;
@@ -12,7 +13,6 @@ public class EmprestimoService {
     ArrayList<Item> itens = new ArrayList<>();
 
     public void testeLista() {
-
         itens.add(new Notebook());
         itens.add(new Projetor());
         itens.add(new KitComponentes());
@@ -24,18 +24,42 @@ public class EmprestimoService {
         }
     }
 
-    public void listarNotebooks() {
+
+    public void listarTodosItens() {
 
         for (int i = 0; i < itens.size(); i++) {
 
-            if (itens.get(i) instanceof Notebook) {
-                System.out.println(itens.get(i).getPrazoEmprestimo());
-            }
+            System.out.println(itens.get(i));
 
         }
 
     }
+
+
     public void cadastrarItem(Item item) {
-        itens.add(item);
+        if (patrimonioExiste(item.getPatrimonio())) {
+            System.out.println("Patrimônio já cadastrado!");
+        } else {
+            itens.add(item);
+            System.out.println("Item cadastrado com sucesso!");
+        }
+    }
+
+    public boolean patrimonioExiste(String patrimonio) {
+        for (int i = 0; i < itens.size(); i++) {
+            if (itens.get(i).getPatrimonio().equals(patrimonio)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Item buscarItem(String patrimonio) {
+        for (int i = 0; i < itens.size(); i++) {
+            if (itens.get(i).getPatrimonio().equals(patrimonio)) {
+                return itens.get(i);
+            }
+        }
+        return null;
     }
 }
