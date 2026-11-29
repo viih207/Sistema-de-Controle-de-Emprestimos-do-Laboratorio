@@ -11,6 +11,7 @@ import modelo.KitComponentes;
 public class EmprestimoService {
 
     ArrayList<Item> itens = new ArrayList<>();
+    ArrayList<Emprestimo> emprestimos = new ArrayList<>();
 
     public void testeLista() {
         itens.add(new Notebook());
@@ -76,4 +77,23 @@ public class EmprestimoService {
         }
         return null;
     }
+
+
+    public void registrarEmprestimo(Item item, Pessoa pessoa)
+            throws ItemJaEmprestadoException {
+
+        Item itemCadastrado = buscarItem(item.getPatrimonio());
+
+        if (itemCadastrado == null) {
+            System.out.println("Item não encontrado no acervo!");
+            return;
+        }
+
+        Emprestimo emprestimo = new Emprestimo(itemCadastrado, pessoa);
+
+        emprestimos.add(emprestimo);
+
+        System.out.println("Empréstimo registrado com sucesso!");
+    }
+
 }
