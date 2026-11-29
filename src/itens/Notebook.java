@@ -1,6 +1,6 @@
 package itens;
 
-public class Notebook extends item  {
+public class Notebook extends Item  {
 	public Notebook(){
 		super("Notebook",7, 5.00);
 	}

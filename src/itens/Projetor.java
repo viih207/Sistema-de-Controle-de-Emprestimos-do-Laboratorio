@@ -1,12 +1,14 @@
 package itens;
 
-public class Projetor extends item {
+public class Projetor extends Item {
 	public Projetor() {
 		super("Projetor", 2, 10.00);
 	}
+
 	@Override
     public int getPrazoEmprestimo() {
-        return 2;
+
+		return 2;
     }
 
 }
