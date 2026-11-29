@@ -2,7 +2,7 @@ package modelo;
 
 public class Projetor extends Item {
 	public Projetor() {
-		super("Projetor", 2, 10.00);
+		super("Projetor", 2, 10.00,"","");
 	}
 
 	@Override

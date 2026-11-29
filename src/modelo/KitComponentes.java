@@ -2,7 +2,7 @@ package modelo;
 
 public class KitComponentes extends Item {
     public KitComponentes(){
-        super("KitComponentes", 15, 0.00);
+        super("KitComponentes", 15, 0.00,"","");
 
     }
     @Override
