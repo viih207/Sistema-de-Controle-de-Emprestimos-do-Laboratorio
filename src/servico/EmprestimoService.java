@@ -36,6 +36,20 @@ public class EmprestimoService {
     }
 
 
+    public void listarItensDisponiveis() {
+
+        for (int i = 0; i < itens.size(); i++) {
+
+            if (!itens.get(i).estaEmprestado()) {
+                System.out.println(itens.get(i));
+            }
+
+        }
+
+    }
+
+
+
     public void cadastrarItem(Item item) {
         if (patrimonioExiste(item.getPatrimonio())) {
             System.out.println("Patrimônio já cadastrado!");
