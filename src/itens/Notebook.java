@@ -1,0 +1,13 @@
+package itens;
+
+public class Notebook extends item  {
+	public Notebook(){
+		super("Notebook",7, 5.00);
+	}
+
+	@Override
+	public int getPrazoEmprestimo() {
+		return 7;
+	}
+	
+}
