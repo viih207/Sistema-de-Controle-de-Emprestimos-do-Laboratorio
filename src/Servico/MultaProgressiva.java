@@ -1,6 +1,8 @@
 
 package servico;
 
+import servico.RegraMulta;
+
 import java.math.BigDecimal;
 
 public class MultaProgressiva implements RegraMulta {

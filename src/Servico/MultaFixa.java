@@ -1,5 +1,7 @@
 package servico;
 
+import servico.RegraMulta;
+
 import java.math.BigDecimal;
 
 public class MultaFixa implements RegraMulta {

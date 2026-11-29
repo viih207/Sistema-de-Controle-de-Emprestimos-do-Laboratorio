@@ -1,6 +1,6 @@
 package modelo;
 
-import Servico.RegraMulta;
+import servico.RegraMulta;
 
 public class KitComponentes extends Item {
     public KitComponentes(){
