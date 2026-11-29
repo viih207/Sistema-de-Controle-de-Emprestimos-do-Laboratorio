@@ -1,21 +1,26 @@
 package modelo;
 
-import Servico.RegraMulta;
+import servico.RegraMulta;
 
 public abstract class Item {
     private String tipo;
     private int prazo;
     private double multa;
+    private String patrimonio;
+    private String descricao;
     private boolean emprestado;   // novo
 
     public Item(String tipo) {
-        this.tipo = tipo;
+        this(tipo,0,0.00,"","","");
     }
 
-    public Item(String tipo, int prazo, double multa) {
+    public Item(String tipo, int prazo, double multa, String patrimonio, String descricao, boolean emprestado) {
         this.tipo = tipo;
         this.prazo = prazo;
         this.multa = multa;
+        this.patrimonio = patrimonio;
+        this.descricao = descricao;
+        this.emprestado = emprestado;
     }
 
     public String getTipo() {
@@ -28,6 +33,16 @@ public abstract class Item {
 
     public double getMulta() {
         return multa;
+    }
+
+    public String getPatrimonio(){
+        return patrimonio;
+    }
+    public String getDescricao(){
+        return descricao;
+    }
+    public boolean getemprestado(){
+        return emprestado;
     }
 
     public abstract int getPrazoEmprestimo();
