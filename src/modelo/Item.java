@@ -24,19 +24,37 @@ public abstract class Item {
 		return tipo;
 
 	}
-
+	public void setTipo(String tipo){
+		this.tipo = tipo;
+	}
 	public int getPrazo() {
 		return prazo;
+	}
+	public void setPrazo(int prazo){
+		if (prazo > 0){
+			this.prazo  = prazo;
+		}
 	}
 
 	public double getMulta() {
 		return multa;
 	}
+	public void setMulta(double multa){
+		if (multa >= 0) {
+			this.multa = multa;
+		}
+	}
 	public String getPatrimonio(){
 		return patrimonio;
 	}
+	public void setPatrimonio(String patrimonio){
+		this.patrimonio = patrimonio;
+	}
 	public String getDescricao(){
 		return descricao;
+	}
+	public void setDescricao(String descricao){
+		this.descricao = descricao;
 	}
 
 	public abstract int getPrazoEmprestimo();
