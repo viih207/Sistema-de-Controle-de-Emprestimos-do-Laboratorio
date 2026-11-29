@@ -1,5 +1,5 @@
 
-package Servico;
+package servico;
 
 import java.math.BigDecimal;
 

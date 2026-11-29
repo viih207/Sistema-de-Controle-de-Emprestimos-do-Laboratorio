@@ -1,4 +1,4 @@
-package Servico;
+package servico;
 
 public class Pessoa {
 
