@@ -1,5 +1,7 @@
 package modelo;
 
+import Servico.RegraMulta;
+
 public class Projetor extends Item {
 	public Projetor() {
 		super("Projetor", 2, 10.00,"","");
@@ -10,5 +12,10 @@ public class Projetor extends Item {
 
 		return 2;
     }
+
+	@Override
+	public RegraMulta getRegraMulta() {
+		return null;
+	}
 
 }

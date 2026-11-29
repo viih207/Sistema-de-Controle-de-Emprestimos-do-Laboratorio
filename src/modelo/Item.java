@@ -1,48 +1,57 @@
 package modelo;
 
+import Servico.RegraMulta;
+
 public abstract class Item {
-	private String tipo;
-	private int prazo;
-	private double multa;
-	private String patrimonio;
-	private String descricao;
+    private String tipo;
+    private int prazo;
+    private double multa;
+    private boolean emprestado;   // novo
 
-	public Item(String tipo) {
-		this(tipo,0 , 0.00, "", "");
-	}
-	public Item(String tipo, int prazo, double multa, String patrimonio, String descricao) {
+    public Item(String tipo) {
+        this.tipo = tipo;
+    }
 
-		this.tipo = tipo;
-		this.prazo = prazo;
-		this.multa = multa;
-		this.patrimonio = patrimonio;
-		this.descricao = descricao;
+    public Item(String tipo, int prazo, double multa) {
+        this.tipo = tipo;
+        this.prazo = prazo;
+        this.multa = multa;
+    }
 
-	}
+    public String getTipo() {
+        return tipo;
+    }
 
-	public String getTipo() {
-		return tipo;
+    public int getPrazo() {
+        return prazo;
+    }
 
-	}
+    public double getMulta() {
+        return multa;
+    }
 
-	public int getPrazo() {
-		return prazo;
-	}
+    public abstract int getPrazoEmprestimo();
 
-	public double getMulta() {
-		return multa;
-	}
-	public String getPatrimonio(){
-		return patrimonio;
-	}
-	public String getDescricao(){
-		return descricao;
-	}
+    // novo: cada subclasse informa sua regra de multa
+    public abstract RegraMulta getRegraMulta();
 
-	public abstract int getPrazoEmprestimo();
+    // novo: o nome que Emprestimo usa
+    public int getPrazoEmprestimoDias() {
+        return getPrazoEmprestimo();
+    }
 
-	@Override
-	public String toString(){
-		return "Tipo: " + tipo + " | Prazo: " + prazo + " dias" + " | Multa: R$ " + multa + " | patrimonio: " + patrimonio + " | Descrição: " + descricao;
-	}
+    // novo
+    public boolean estaEmprestado() {
+        return emprestado;
+    }
+
+    // novo
+    public void setEmprestado(boolean emprestado) {
+        this.emprestado = emprestado;
+    }
+
+    @Override
+    public String toString() {
+        return "Tipo: " + tipo + " | Prazo: " + prazo + " dias" + " | Multa: R$ " + multa;
+    }
 }
