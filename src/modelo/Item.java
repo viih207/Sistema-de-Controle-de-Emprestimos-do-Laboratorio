@@ -69,4 +69,10 @@ public abstract class Item {
     public String toString() {
         return "Tipo: " + tipo + " | Prazo: " + prazo + " dias" + " | Multa: R$ " + multa;
     }
+
+    public void setPatrimonio(String patrimonio) {
+    }
+
+    public void setDescricao(String descricao) {
+    }
 }
