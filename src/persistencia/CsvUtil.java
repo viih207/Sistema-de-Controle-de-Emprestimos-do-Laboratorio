@@ -38,6 +38,6 @@ final class CsvUtil {
     }
 
     static boolean comentarioOuVazia(String linha) {
-        return linha == null || linha.trim().isEmpty() || (linha.trim().startsWith("#") || linha.trim().startsWith("\"#"));
+        return linha == null || linha.trim().isEmpty() || linha.trim().startsWith("#");
     }
 }

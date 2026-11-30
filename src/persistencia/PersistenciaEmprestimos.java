@@ -8,12 +8,14 @@ import servico.Pessoa;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.time.DateTimeException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -50,7 +52,11 @@ public class PersistenciaEmprestimos {
                     String patrimonio = dados.get(0);
                     String matricula = dados.get(1);
                     LocalDate dataEmprestimo = LocalDate.parse(dados.get(2));
-                    String dataDevolucaoTexto = dados.get(4);
+                    LocalDate dataDevolucao = dados.get(4).isEmpty() ? null : LocalDate.parse(dados.get(4));
+                    BigDecimal valorGravado = dataDevolucao == null ? null : new BigDecimal(dados.get(5));
+                    if (dataDevolucao != null && dataDevolucao.isBefore(dataEmprestimo)) {
+                        throw new IllegalArgumentException("A data de devolução é inválida.");
+                    }
 
                     Item item = buscarItem(itens, patrimonio);
                     Pessoa pessoa = buscarPessoa(pessoas, matricula);
@@ -59,16 +65,15 @@ public class PersistenciaEmprestimos {
                     }
 
                     Emprestimo emprestimo = new Emprestimo(item, pessoa, dataEmprestimo);
-                    if (!dataDevolucaoTexto.isEmpty()) {
-                        emprestimo.devolver(LocalDate.parse(dataDevolucaoTexto));
+                    if (dataDevolucao != null) {
+                        emprestimo.devolver(dataDevolucao);
                         // O valor gravado é conferido, mas o valor calculado pela regra do item prevalece.
-                        BigDecimal valorGravado = new BigDecimal(dados.get(5));
                         if (emprestimo.getValorMulta().compareTo(valorGravado) != 0) {
                             System.out.println("Aviso: multa recalculada difere do valor salvo na linha " + numeroLinha + ".");
                         }
                     }
                     emprestimos.add(emprestimo);
-                } catch (ItemJaEmprestadoException | RuntimeException e) {
+                } catch (ItemJaEmprestadoException | DateTimeException | IllegalArgumentException e) {
                     System.out.println("Linha " + numeroLinha + " de empréstimos ignorada: " + e.getMessage());
                 }
             }
@@ -95,7 +100,7 @@ public class PersistenciaEmprestimos {
             }
             System.out.println("Empréstimos salvos em " + arquivo + ".");
         } catch (IOException e) {
-            System.out.println("Erro ao salvar empréstimos: " + e.getMessage());
+            throw new UncheckedIOException("Erro ao salvar empréstimos em " + arquivo, e);
         }
     }
 

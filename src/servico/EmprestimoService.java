@@ -2,14 +2,28 @@
 package servico;
 
 import java.util.ArrayList;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 import modelo.Item;
 
 public class EmprestimoService {
 
-   private ArrayList<Item> itens = new ArrayList<>();
-   private ArrayList<Emprestimo> emprestimos = new ArrayList<>();
-   private ArrayList<Pessoa> pessoas = new ArrayList<>();
+    private final RepositorioLaboratorio repositorio;
+    private final ArrayList<Item> itens;
+    private final ArrayList<Emprestimo> emprestimos;
+    private final ArrayList<Pessoa> pessoas;
+
+    public EmprestimoService(RepositorioLaboratorio repositorio) {
+        this.repositorio = repositorio;
+        itens = new ArrayList<>(repositorio.carregarAcervo());
+        pessoas = new ArrayList<>(repositorio.carregarPessoas());
+        emprestimos = new ArrayList<>(repositorio.carregarEmprestimos(itens, pessoas));
+    }
+
+    public ArrayList<Emprestimo> listarEmprestimos() {
+        return new ArrayList<>(emprestimos);
+    }
 
     public ArrayList<Item> listarTodosItens() {
         return new ArrayList<>(itens);
@@ -55,6 +69,7 @@ public class EmprestimoService {
             );
         }
         itens.add(item);
+        repositorio.salvarAcervo(listarTodosItens());
     }
 
     public boolean patrimonioExiste(String patrimonio){
@@ -71,6 +86,17 @@ public class EmprestimoService {
     public ArrayList<Pessoa> listarPessoas(){
         return new ArrayList<>(pessoas);
     }
+    public void cadastrarPessoa(Pessoa pessoa) {
+        if (pessoa == null) {
+            throw new IllegalArgumentException("A pessoa não pode ser nula.");
+        }
+        if (buscarPessoa(pessoa.getMatricula()) != null) {
+            throw new IllegalArgumentException("Matrícula já cadastrada.");
+        }
+        pessoas.add(pessoa);
+        repositorio.salvarPessoas(listarPessoas());
+    }
+
     public Pessoa buscarPessoa(String matricula) {
         for (Pessoa pessoa : pessoas) {
             if (pessoa.getMatricula().equals(matricula)) {
@@ -106,6 +132,7 @@ public class EmprestimoService {
         Emprestimo emprestimo = new Emprestimo(itemCadastrado, pessoaCadastrada);
 
         emprestimos.add(emprestimo);
+        repositorio.salvarEmprestimos(listarEmprestimos());
 
         return emprestimo;
     }
@@ -118,5 +145,28 @@ public class EmprestimoService {
             }
         }
         return abertos;
+    }
+
+    public BigDecimal registrarDevolucao(String patrimonio) {
+        return registrarDevolucao(patrimonio, LocalDate.now());
+    }
+
+    public BigDecimal registrarDevolucao(String patrimonio, LocalDate data) {
+        for (Emprestimo emprestimo : emprestimos) {
+            if (!emprestimo.isDevolvido() && emprestimo.getItem().getPatrimonio().equals(patrimonio)) {
+                BigDecimal multa = emprestimo.devolver(data);
+                repositorio.salvarEmprestimos(listarEmprestimos());
+                return multa;
+            }
+        }
+        throw new IllegalArgumentException("Nenhum empréstimo aberto para esse patrimônio.");
+    }
+
+    public BigDecimal somarMultas() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (Emprestimo emprestimo : emprestimos) {
+            total = total.add(emprestimo.getValorMulta());
+        }
+        return total;
     }
 }

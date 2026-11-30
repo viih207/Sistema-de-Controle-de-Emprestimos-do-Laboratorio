@@ -24,6 +24,9 @@ public class Pessoa {
             );
         }
 
+        if (matricula.matches("(?s).*[;\\r\\n].*") || matricula.trim().startsWith("#")) {
+            throw new IllegalArgumentException("Campo inválido para o arquivo de dados: matricula.");
+        }
         this.matricula = matricula;
     }
 
@@ -39,6 +42,9 @@ public class Pessoa {
             );
         }
 
+        if (nome.matches("(?s).*[;\\r\\n].*")) {
+            throw new IllegalArgumentException("Campo inválido para o arquivo de dados: nome.");
+        }
         this.nome = nome;
     }
 

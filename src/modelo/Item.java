@@ -32,6 +32,9 @@ public abstract class Item {
                     "O patrimônio não pode ser vazio."
             );
         }
+        if (patrimonio.matches("(?s).*[;\\r\\n].*")) {
+            throw new IllegalArgumentException("Campo inválido para o arquivo de dados: patrimonio.");
+        }
         this.patrimonio = patrimonio;
     }
     public String getDescricao(){
@@ -42,6 +45,9 @@ public abstract class Item {
             throw new IllegalArgumentException(
                     "A descrição não pode ser vazia"
             );
+        }
+        if (descricao.matches("(?s).*[;\\r\\n].*")) {
+            throw new IllegalArgumentException("Campo inválido para o arquivo de dados: descricao.");
         }
         this.descricao = descricao;
     }
