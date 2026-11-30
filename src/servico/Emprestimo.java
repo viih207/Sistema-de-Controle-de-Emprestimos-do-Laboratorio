@@ -77,11 +77,12 @@ public class Emprestimo {
     public BigDecimal getValorMulta() {
         return valorMulta;
     }
-
     public boolean isDevolvido() {
         return devolvido;
     }
-
+    public BigDecimal devolver() {
+        return devolver(LocalDate.now());
+    }
     public BigDecimal devolver(LocalDate dataDevolucao) {
 
         if (devolvido) {
@@ -90,15 +91,11 @@ public class Emprestimo {
             );
         }
 
-        if (dataDevolucao == null
-                || dataDevolucao.isBefore(dataEmprestimo)) {
-
+        if (dataDevolucao == null || dataDevolucao.isBefore(dataEmprestimo)) {
             throw new IllegalArgumentException(
                     "A data de devolução é inválida."
             );
         }
-
-        this.dataDevolucao = dataDevolucao;
 
         long diasAtraso = Math.max(
                 0,
@@ -111,6 +108,7 @@ public class Emprestimo {
         this.valorMulta = item.getRegraMulta().calcularMulta(
                 (int) diasAtraso
         );
+        this.dataDevolucao = dataDevolucao;
 
         this.devolvido = true;
 
