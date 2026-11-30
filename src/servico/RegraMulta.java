@@ -1,4 +1,4 @@
-package ervico;
+package servico;
 
 import java.math.BigDecimal;
 

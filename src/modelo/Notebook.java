@@ -1,10 +1,21 @@
 package modelo;
 
-import Servico.RegraMulta;
+import servico.RegraMulta;
 
 public class Notebook extends Item  {
-	public Notebook(){
-		super("Notebook",7, 5.00, "", "");
+
+	private final RegraMulta regraMulta;
+
+	public Notebook(RegraMulta regraMulta){
+		super("Notebook");
+
+		if (regraMulta == null){
+			throw new IllegalArgumentException(
+					"A regra de multa não pode ser nula."
+			);
+		}
+
+		this.regraMulta = regraMulta;
 	}
 
 	@Override
@@ -14,7 +25,7 @@ public class Notebook extends Item  {
 
 	@Override
 	public RegraMulta getRegraMulta() {
-		return null;
+		return regraMulta;
 	}
 
 }

@@ -3,8 +3,17 @@ package modelo;
 import servico.RegraMulta;
 
 public class KitComponentes extends Item {
-    public KitComponentes(){
-        super("KitComponentes", 15, 0.00,"","");
+
+    private final RegraMulta regraMulta;
+    public KitComponentes(RegraMulta regraMulta){
+        super("KitComponentes","", "",false);
+
+        if(regraMulta == null){
+            throw new IllegalArgumentException(
+                    "A regra de multa não pode ser nula"
+            );
+        }
+        this.regraMulta = regraMulta;
 
     }
     @Override
@@ -14,6 +23,6 @@ public class KitComponentes extends Item {
 
     @Override
     public RegraMulta getRegraMulta() {
-        return null;
+        return regraMulta;
     }
 }

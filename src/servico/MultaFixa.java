@@ -1,10 +1,11 @@
 package servico;
 
-import servico.RegraMulta;
-
 import java.math.BigDecimal;
 
-public class MultaIsenta implements RegraMulta {
+public class MultaFixa implements RegraMulta {
+
+    private static final BigDecimal VALOR_POR_DIA =
+            new BigDecimal("5.00");
 
     @Override
     public BigDecimal calcularMulta(int diasAtraso) {
@@ -15,6 +16,8 @@ public class MultaIsenta implements RegraMulta {
             );
         }
 
-        return BigDecimal.ZERO;
+        return VALOR_POR_DIA.multiply(
+                BigDecimal.valueOf(diasAtraso)
+        );
     }
 }

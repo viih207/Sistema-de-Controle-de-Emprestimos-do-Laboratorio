@@ -4,20 +4,16 @@ import servico.RegraMulta;
 
 public abstract class Item {
     private String tipo;
-    private int prazo;
-    private double multa;
     private String patrimonio;
     private String descricao;
     private boolean emprestado;   // novo
 
     public Item(String tipo) {
-        this(tipo,0,0.00,"","","");
+        this(tipo,"","",false);
     }
 
-    public Item(String tipo, int prazo, double multa, String patrimonio, String descricao, boolean emprestado) {
+    public Item(String tipo, String patrimonio, String descricao, boolean emprestado) {
         this.tipo = tipo;
-        this.prazo = prazo;
-        this.multa = multa;
         this.patrimonio = patrimonio;
         this.descricao = descricao;
         this.emprestado = emprestado;
@@ -27,24 +23,28 @@ public abstract class Item {
         return tipo;
     }
 
-    public int getPrazo() {
-        return prazo;
-    }
-
-    public double getMulta() {
-        return multa;
-    }
-
     public String getPatrimonio(){
         return patrimonio;
+    }
+    public void setPatrimonio(String patrimonio){
+        if (patrimonio == null || patrimonio.trim().isEmpty()){
+            throw new IllegalArgumentException(
+                    "O patrimônio não pode ser vazio."
+            );
+        }
+        this.patrimonio = patrimonio;
     }
     public String getDescricao(){
         return descricao;
     }
-    public boolean getemprestado(){
-        return emprestado;
+    public void setDescricao(String descricao){
+        if(descricao == null || descricao.trim().isEmpty()){
+            throw new IllegalArgumentException(
+                    "A descrição não pode ser vazia"
+            );
+        }
+        this.descricao = descricao;
     }
-
     public abstract int getPrazoEmprestimo();
 
     // novo: cada subclasse informa sua regra de multa
@@ -59,20 +59,12 @@ public abstract class Item {
     public boolean estaEmprestado() {
         return emprestado;
     }
-
     // novo
     public void setEmprestado(boolean emprestado) {
         this.emprestado = emprestado;
     }
-
     @Override
     public String toString() {
-        return "Tipo: " + tipo + " | Prazo: " + prazo + " dias" + " | Multa: R$ " + multa;
-    }
-
-    public void setPatrimonio(String patrimonio) {
-    }
-
-    public void setDescricao(String descricao) {
+        return "Tipo: " + tipo + " | Patrimônio: " + patrimonio + " | Descrição: " + descricao + " | Situação: " + (emprestado ? "Emprestado" : "Disponível");
     }
 }
