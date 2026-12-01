@@ -2,6 +2,7 @@ package servico;
 
 import java.util.List;
 import modelo.Item;
+import modelo.Pessoa;
 
 public interface RepositorioLaboratorio {
     List<Item> carregarAcervo();

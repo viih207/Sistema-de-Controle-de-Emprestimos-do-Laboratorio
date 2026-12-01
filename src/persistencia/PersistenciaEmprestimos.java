@@ -3,7 +3,7 @@ package persistencia;
 import modelo.Item;
 import servico.Emprestimo;
 import servico.ItemJaEmprestadoException;
-import servico.Pessoa;
+import modelo.Pessoa;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;

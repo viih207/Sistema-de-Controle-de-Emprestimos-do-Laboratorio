@@ -3,7 +3,7 @@ package persistencia;
 import java.util.List;
 import modelo.Item;
 import servico.Emprestimo;
-import servico.Pessoa;
+import modelo.Pessoa;
 import servico.RepositorioLaboratorio;
 
 public class RepositorioArquivos implements RepositorioLaboratorio {

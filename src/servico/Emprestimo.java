@@ -1,6 +1,7 @@
 package servico;
 
 import modelo.Item;
+import modelo.Pessoa;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

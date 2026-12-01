@@ -1,6 +1,6 @@
 package persistencia;
 
-import servico.Pessoa;
+import modelo.Pessoa;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;

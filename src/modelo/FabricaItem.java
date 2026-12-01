@@ -10,6 +10,11 @@ public final class FabricaItem {
     }
 
     public static Item criar(String tipo) {
+        if (tipo == null || tipo.trim().isEmpty()){
+            throw new IllegalArgumentException(
+                    "O tipo do item não pode ser vazio."
+            );
+        }
         switch (tipo.trim().toLowerCase(Locale.ROOT)) {
             case "notebook": return new Notebook(new MultaFixa());
             case "projetor": return new Projetor(new MultaProgressiva());

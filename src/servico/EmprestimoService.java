@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import modelo.Item;
+import modelo.Pessoa;
 
 public class EmprestimoService {
 
@@ -15,6 +16,11 @@ public class EmprestimoService {
     private final ArrayList<Pessoa> pessoas;
 
     public EmprestimoService(RepositorioLaboratorio repositorio) {
+        if (repositorio == null) {
+            throw new IllegalArgumentException(
+                    "O repositório não pode ser nulo."
+            );
+        }
         this.repositorio = repositorio;
         itens = new ArrayList<>(repositorio.carregarAcervo());
         pessoas = new ArrayList<>(repositorio.carregarPessoas());
@@ -29,22 +35,22 @@ public class EmprestimoService {
         return new ArrayList<>(itens);
 
     }
+
     public ArrayList<Item> listarItensDisponiveis() {
 
         ArrayList<Item> disponiveis = new ArrayList<>();
 
-            for (Item item : itens) {
+        for (Item item : itens) {
 
-                if (!item.estaEmprestado()) {
+            if (!item.estaEmprestado()) {
 
-                    disponiveis.add(item);
+                disponiveis.add(item);
 
+            }
         }
+
+        return disponiveis;
     }
-
-    return disponiveis;
-}
-
 
 
     public void cadastrarItem(Item item) {
@@ -72,20 +78,23 @@ public class EmprestimoService {
         repositorio.salvarAcervo(listarTodosItens());
     }
 
-    public boolean patrimonioExiste(String patrimonio){
+    public boolean patrimonioExiste(String patrimonio) {
         return buscarItem(patrimonio) != null;
     }
-    public Item buscarItem(String patrimonio){
-        for (Item item : itens){
-            if(item.getPatrimonio().equals(patrimonio)){
+
+    public Item buscarItem(String patrimonio) {
+        for (Item item : itens) {
+            if (item.getPatrimonio().equals(patrimonio)) {
                 return item;
             }
         }
         return null;
     }
-    public ArrayList<Pessoa> listarPessoas(){
+
+    public ArrayList<Pessoa> listarPessoas() {
         return new ArrayList<>(pessoas);
     }
+
     public void cadastrarPessoa(Pessoa pessoa) {
         if (pessoa == null) {
             throw new IllegalArgumentException("A pessoa não pode ser nula.");
@@ -105,6 +114,7 @@ public class EmprestimoService {
         }
         return null;
     }
+
     public Emprestimo registrarEmprestimo(Item item, Pessoa pessoa)
             throws ItemJaEmprestadoException {
 
@@ -123,10 +133,10 @@ public class EmprestimoService {
         }
         Pessoa pessoaCadastrada = buscarPessoa(pessoa.getMatricula());
 
-        if(pessoaCadastrada == null) {
-                throw new IllegalArgumentException(
-                        "Pessoa não encontrada no cadastro"
-                );
+        if (pessoaCadastrada == null) {
+            throw new IllegalArgumentException(
+                    "Pessoa não encontrada no cadastro"
+            );
         }
 
         Emprestimo emprestimo = new Emprestimo(itemCadastrado, pessoaCadastrada);
@@ -136,11 +146,12 @@ public class EmprestimoService {
 
         return emprestimo;
     }
-    public ArrayList<Emprestimo> listarEmprestimosAbertos(){
+
+    public ArrayList<Emprestimo> listarEmprestimosAbertos() {
         ArrayList<Emprestimo> abertos = new ArrayList<>();
 
-        for (Emprestimo emprestimo : emprestimos){
-            if(!emprestimo.isDevolvido()){
+        for (Emprestimo emprestimo : emprestimos) {
+            if (!emprestimo.isDevolvido()) {
                 abertos.add(emprestimo);
             }
         }

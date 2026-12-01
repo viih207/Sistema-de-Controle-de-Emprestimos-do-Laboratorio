@@ -18,7 +18,7 @@ public class PersistenciaAcervo {
     private final Path arquivo;
 
     public PersistenciaAcervo() {
-        this("acervo.csv");
+        this("dados/acervo.csv");
     }
 
     public PersistenciaAcervo(String caminhoArquivo) {

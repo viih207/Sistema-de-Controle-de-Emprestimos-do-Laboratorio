@@ -1,7 +1,8 @@
+package terminal;
+
 import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.time.LocalDate;
 import java.util.List;
 import modelo.Item;
 import modelo.KitComponentes;
@@ -17,7 +18,7 @@ import servico.ItemJaEmprestadoException;
 import servico.MultaFixa;
 import servico.MultaIsenta;
 import servico.MultaProgressiva;
-import servico.Pessoa;
+import modelo.Pessoa;
 
 public class TestePontaAPonta {
     public static void main(String[] args) throws Exception {

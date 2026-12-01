@@ -17,7 +17,7 @@ import servico.Emprestimo;
 import servico.EmprestimoService;
 import servico.ItemJaEmprestadoException;
 import persistencia.RepositorioArquivos;
-import servico.Pessoa;
+import modelo.Pessoa;
 
 public class Main {
     private final Scanner entrada;
